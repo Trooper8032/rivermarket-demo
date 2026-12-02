@@ -12,13 +12,13 @@
 <label class="${LBL}">Contraseña (mínimo 8 caracteres)</label><input name="password" type="password" minlength="8" required autocomplete="new-password" class="${INP}">
 <label class="${LBL}">Repite la contraseña</label><input name="p2" type="password" minlength="8" required autocomplete="new-password" class="${INP}">
 <label class="flex gap-2 text-sm mb-4"><input type="checkbox" name="acepto" required class="rounded text-green-600 mt-1"><span>Acepto la <a href="privacidad.html" target="_blank" class="text-green-600 underline">Política de privacidad y tratamiento de datos personales</a> (Ley N.° 29733) y autorizo el uso de mis datos para verificar mi identidad.</span></label>
-<div id="e" class="text-sm text-red-600 mb-2"></div><button id="b" class="${BTN} w-full">Crear cuenta</button>
+<div id="ts" class="mb-3"></div><div id="e" class="text-sm text-red-600 mb-2"></div><button id="b" class="${BTN} w-full">Crear cuenta</button>
 <p class="text-center mt-4 text-sm">¿Ya tienes cuenta? <a href="ingresar.html" class="text-green-600">Ingresar</a></p></form>
 <div id="ok" class="hidden text-center"><div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-700 grid place-items-center mb-3"><i class="ti ti-mail-forward text-3xl"></i></div><h2 class="text-xl mb-2">Revisa tu correo</h2><p>Te enviamos un enlace para confirmar tu cuenta a <b id="okm"></b>. Si no lo ves, revisa la carpeta de spam o promociones.</p></div></div></div></section><div id="pie"></div>
-<script>fixClases();montar('');function tipoSel(){const v=(f.querySelector('[name=tipo]:checked')||{}).value;agHi.classList.toggle('hidden',v!='servicios');try{localStorage.setItem('rm_tipo',v)}catch(e){}}
+<script>fixClases();montar('');const TS=rmAuthTurnstile($('ts'));function tipoSel(){const v=(f.querySelector('[name=tipo]:checked')||{}).value;agHi.classList.toggle('hidden',v!='servicios');try{localStorage.setItem('rm_tipo',v)}catch(e){}}
 if(new URLSearchParams(location.search).get('tipo')=='servicios'){f.querySelector('[name=tipo][value=servicios]').checked=true}tipoSel();sesion().then(s=>{if(s)location.href='verificar.html'});
 f.onsubmit=async e=>{e.preventDefault();e.textContent='';const v=Object.fromEntries(new FormData(f));if(v.password!=v.p2)return $('e').textContent='Las contraseñas no coinciden.';
-b.disabled=true;const {data,error}=await sb.auth.signUp({email:v.email,password:v.password,options:{emailRedirectTo:location.href.replace(/registro\.html.*/,'ingresar.html'),data:{acepto_privacidad:new Date().toISOString()}}});b.disabled=false;
+const ct=TS.token();if(!ct)return $('e').textContent='Marca la verificación de seguridad.';b.disabled=true;const {data,error}=await sb.auth.signUp({email:v.email,password:v.password,options:{captchaToken:ct,emailRedirectTo:location.href.replace(/registro\.html.*/,'ingresar.html'),data:{acepto_privacidad:new Date().toISOString()}}});b.disabled=false;TS.reset();
 if(error)return $('e').textContent=errTxt(error);if(data.user&&data.user.identities&&!data.user.identities.length)return $('e').textContent='Ese correo ya está registrado. Ingresa o recupera tu contraseña.';
 f.classList.add('hidden');ok.classList.remove('hidden');okm.textContent=v.email}
 </script></body></html>
