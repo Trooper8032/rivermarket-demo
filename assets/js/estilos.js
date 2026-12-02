@@ -5,7 +5,7 @@ const RM_ESTILOS={
  clasico:{n:'Clásico limpio',d:'Blanco, ordenado y fácil de leer. Va con todo.'},
  editorial:{n:'Editorial',d:'Elegante, con letras finas y fotos grandes. Ideal para moda y belleza.'},
  moderno:{n:'Marca moderna',d:'Colores cálidos, botones redondos y mucha energía.'}};
-function rmEstiloVisual(T){const e=T&&T.estilo;return RM_ESTILOS[e]&&(T.plantilla||'catalogo')!='desayunos'?e:null}
+function rmEstiloVisual(T){const e=T&&T.estilo;return RM_ESTILOS[e]?e:null}
 /* Mini vista para las tarjetas del selector (panel y registro). Solo estilos en línea. */
 function rmEstiloMini(k,col){col=col||'#0aad0a';const bar=(w,c,h)=>`<div style="height:${h||5}px;width:${w};background:${c};border-radius:2px;margin:3px 0"></div>`;
  if(k=='editorial')return `<div style="background:#f6f1ea;height:86px;padding:8px;text-align:left;overflow:hidden"><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;color:#14110f;line-height:1">Nueva <i>colección</i></div>${bar('40%','#a8845a',3)}<div style="display:flex;gap:4px;margin-top:6px">${[0,1,2].map(()=>'<div style="flex:1;height:34px;background:#e9dfd1"></div>').join('')}</div></div>`;
@@ -81,6 +81,31 @@ moderno:`body.est-moderno{background:#fbf7f0}
 .est-moderno .pl-ft{background:#1f2a24;border-radius:28px 28px 0 0}
 @media(max-width:767px){.est-moderno .pt-fl.cr{left:82px;right:16px;justify-content:center}}
 .est-moderno .pl-in{border-radius:14px}.est-moderno .pl-m .bx{border-radius:28px 28px 0 0}@media(min-width:768px){.est-moderno .pl-m .bx{border-radius:28px}}`};
-return S[k]?rmEstiloFuentes()+'<style id="rm-estilo">'+S[k]+'\n.pl.est-'+k+' .pl-mdd h3{color:#fff}</style>':''}
+return S[k]?rmEstiloFuentes()+'<style id="rm-estilo">'+S[k]+'\n.pl.est-'+k+' .pl-mdd h3{color:#fff}'+rmEstiloCSSDesayunos()+'</style>':''}
+function rmEstiloCSSDesayunos(){return `/* Desayunos (Koko Love): solo tipografía y formas. No cambia posición, grid, carrito, delivery ni el envío del pedido. */
+.est-clasico .kd{font-family:Assistant,Inter,system-ui,sans-serif;color:#3d3d3d}
+.est-clasico .kd h1,.est-clasico .kd h2,.est-clasico .kd h3,.est-clasico .kd .serif,.est-clasico .kd .h2,.est-clasico .kd-pr,.est-clasico .kd-nav .brand b,.est-clasico .kd-car .hd h3,.est-clasico .kd-sum .l.t,.est-clasico .kd-bar .tx b{font-family:Assistant,Inter,sans-serif!important;letter-spacing:-.01em}
+.est-clasico .kd-ft{color:#f7ede2}.est-clasico .kd-ft h3,.est-clasico .kd-ft a{color:#fff}
+.est-clasico .kd .eyb{color:#6b6b6b;letter-spacing:.12em}
+.est-clasico .kd .btn,.est-clasico .kd-cb,.est-clasico .kd-code,.est-clasico .kd-ref,.est-clasico .kd-card,.est-clasico .kd-ad,.est-clasico .kd-box,.est-clasico .kd-trust div,.est-clasico .kd-steps div,.est-clasico .kd details,.est-clasico .kd-alert,.est-clasico .kd-dlg .c,.est-clasico .kd-yape .lg,.est-clasico .kd-li img,.est-clasico .kd input,.est-clasico .kd select,.est-clasico .kd textarea,.est-clasico .kd-q{border-radius:6px}
+.est-clasico .kd-card,.est-clasico .kd-ad{box-shadow:none}.est-clasico .kd-card:hover{transform:none;box-shadow:none}
+.est-clasico .kd-nav{border-bottom-color:#e6e6e6}
+.est-editorial .kd{font-family:Jost,system-ui,sans-serif;font-weight:300;color:#3d3731;background:#f6f1ea}
+.est-editorial .kd h1,.est-editorial .kd h2,.est-editorial .kd h3,.est-editorial .kd .serif,.est-editorial .kd .h2,.est-editorial .kd-pr,.est-editorial .kd-nav .brand b,.est-editorial .kd-car .hd h3{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:500!important;letter-spacing:0}
+.est-editorial .kd-ft{color:#bfb5a8;background:#14110f}.est-editorial .kd-ft h3,.est-editorial .kd-ft a{color:#f6f1ea}
+.est-editorial .kd .eyb{color:#a8845a;letter-spacing:.26em;font-weight:400}
+.est-editorial .kd .btn,.est-editorial .kd-cb,.est-editorial .kd-code,.est-editorial .kd-ref,.est-editorial .kd-card,.est-editorial .kd-ad,.est-editorial .kd-box,.est-editorial .kd-trust div,.est-editorial .kd-steps div,.est-editorial .kd details,.est-editorial .kd-alert,.est-editorial .kd-dlg .c,.est-editorial .kd-yape .lg,.est-editorial .kd-li img,.est-editorial .kd input,.est-editorial .kd select,.est-editorial .kd textarea,.est-editorial .kd-q{border-radius:0}
+.est-editorial .kd .btn{letter-spacing:.12em;text-transform:uppercase;font-weight:400;font-size:13px}
+.est-editorial .kd .btn.wa{letter-spacing:.08em}
+.est-editorial .kd-card,.est-editorial .kd-ad{box-shadow:none;background:transparent;border-color:#e0d5c6}.est-editorial .kd-card:hover{transform:none}
+.est-editorial .kd-nav{background:rgba(246,241,234,.95);border-bottom-color:#e0d5c6}
+.est-editorial .kd .cr{background:#efe7dc}.est-editorial .kd-hero{background:#efe7dc}
+.est-moderno .kd{font-family:'DM Sans',system-ui,sans-serif;color:#4a5a51}
+.est-moderno .kd h1,.est-moderno .kd h2,.est-moderno .kd h3,.est-moderno .kd .serif,.est-moderno .kd .h2,.est-moderno .kd-pr,.est-moderno .kd-nav .brand b,.est-moderno .kd-car .hd h3{font-family:'DM Sans',sans-serif!important;letter-spacing:-.03em}
+.est-moderno .kd-ft h3,.est-moderno .kd-ft a{color:#fff}
+.est-moderno .kd .btn,.est-moderno .kd-cb{border-radius:40px}
+.est-moderno .kd-card,.est-moderno .kd-ad,.est-moderno .kd-box,.est-moderno .kd-trust div,.est-moderno .kd-steps div,.est-moderno .kd details,.est-moderno .kd-dlg .c{border-radius:24px;box-shadow:none}
+.est-moderno .kd input,.est-moderno .kd select,.est-moderno .kd textarea{border-radius:14px}
+.est-moderno .kd-nav{background:rgba(251,247,240,.95);border-bottom:0}`}
 /* Aplica el estilo elegido al contenedor de la plantilla. Si no hay estilo nuevo, no hace nada. */
 function rmAplicarEstilo(T,w){const k=rmEstiloVisual(T);if(!k||!w)return null;document.head.insertAdjacentHTML('beforeend',rmEstiloCSS(k));w.classList.add('est-'+k);document.body.classList.add('est-'+k);return k}
